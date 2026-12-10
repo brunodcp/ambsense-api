@@ -75,11 +75,21 @@ def google_api_get_access_token():
 
 ######################### APP STORE ########################## 
 
-@app.route('/app_store', methods=['GET','POST'])
+@app.route('/appstore', methods=['GET','POST'])
 @cross_origin()
 def app_store():
     
     return send_from_directory('app_store', 'ambsense.apk')
+
+######################### UPLOAD FIRMWARE OTA ########################## 
+
+@app.route('/dispositivo/atualizar_firmware', methods=['GET','POST'])
+@cross_origin()
+def atualizar_firmware():
+    if request.method == 'POST':
+        if request.is_json:
+            pass
+    return send_from_directory('firmware_store', 'ambsense.apk')
 
 ########################### Pedido ########################### 
 
